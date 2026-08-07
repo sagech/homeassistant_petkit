@@ -27,6 +27,7 @@ from .const import (
     CONF_BLE_RELAY_ENABLED,
     CONF_DELETE_AFTER,
     CONF_ENABLED_NOTIFICATIONS,
+    CONF_FREE_TIER_VIDEO,
     CONF_MEDIA_DL_IMAGE,
     CONF_MEDIA_DL_VIDEO,
     CONF_MEDIA_EV_TYPE,
@@ -42,6 +43,7 @@ from .const import (
     DEFAULT_DL_VIDEO,
     DEFAULT_ENABLED_NOTIFICATIONS,
     DEFAULT_EVENTS,
+    DEFAULT_FREE_TIER_VIDEO,
     DEFAULT_MEDIA_PATH,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SCAN_INTERVAL_BLUETOOTH,
@@ -254,6 +256,9 @@ async def async_setup_entry(
             region=entry.data.get(CONF_REGION, country_from_ha),
             timezone=entry.data.get(CONF_TIME_ZONE, tz_from_ha),
             session=async_get_clientsession(hass),
+            enable_free_tier_video=entry.options.get(MEDIA_SECTION, {}).get(
+                CONF_FREE_TIER_VIDEO, DEFAULT_FREE_TIER_VIDEO
+            ),
         ),
         integration=async_get_loaded_integration(hass, entry.domain),
         coordinator=coordinator,
